@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FNC Shop — Produits Digitaux</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b0f;
+  --surface: #0f1318;
+  --card: #131820;
+  --border: #1e2530;
+  --accent: #00e5a0;
+  --text: #e8f0f8;
+  --muted: #5a7080;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --green: #10b981;
+  --purple: #7c3aed;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; overflow-x:hidden; }
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,229,160,0.06), transparent),
+              radial-gradient(ellipse 60% 40% at 80% 80%, rgba(124,58,237,0.05), transparent);
+}
+
+/* ===== HEADER ===== */
+header {
+  position:sticky; top:0; z-index:100;
+  background:rgba(8,11,15,0.92); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 20px; height:60px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; }
+.logo span { color:var(--accent); }
+.header-right { display:flex; align-items:center; gap:10px; }
+.discord-btn {
+  background:rgba(88,101,242,0.15); border:1px solid rgba(88,101,242,0.3);
+  color:#7289da; padding:8px 14px; border-radius:10px;
+  font-size:13px; font-weight:600; cursor:pointer; text-decoration:none;
+  display:flex; align-items:center; gap:6px; transition:all 0.2s;
+}
+.discord-btn:hover { background:rgba(88,101,242,0.3); }
+.cart-btn {
+  background:var(--card); border:1px solid var(--border);
+  color:var(--text); padding:8px 14px; border-radius:10px;
+  font-size:13px; font-weight:600; cursor:pointer;
+  display:flex; align-items:center; gap:7px; transition:all 0.2s;
+}
+.cart-btn:hover { border-color:var(--accent); }
+.cart-count {
+  background:var(--accent); color:#000; border-radius:50%;
+  width:18px; height:18px; font-size:10px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+}
+.admin-link {
+  background:rgba(124,58,237,0.15); border:1px solid rgba(124,58,237,0.3);
+  color:#a78bfa; padding:8px 14px; border-radius:10px;
+  font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s;
+}
+.admin-link:hover { background:rgba(124,58,237,0.3); }
+
+/* ===== HERO ===== */
+.hero { position:relative; z-index:1; text-align:center; padding:60px 20px 40px; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(0,229,160,0.08); border:1px solid rgba(0,229,160,0.2);
+  color:var(--accent); padding:5px 14px; border-radius:100px;
+  font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:20px;
+}
+.hero h1 { font-family:'Syne',sans-serif; font-size:clamp(30px,7vw,54px); font-weight:800; line-height:1.05; letter-spacing:-1.5px; margin-bottom:14px; }
+.hero h1 em { font-style:normal; color:var(--accent); }
+.hero p { color:var(--muted); font-size:15px; max-width:420px; margin:0 auto 32px; line-height:1.6; }
+.hero-stats { display:flex; justify-content:center; gap:36px; flex-wrap:wrap; }
+.stat-num { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; }
+.stat-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+
+/* ===== SEARCH ===== */
+.search-wrap { position:relative; z-index:1; max-width:480px; margin:0 auto 36px; padding:0 20px; }
+.search-input {
+  width:100%; background:var(--card); border:1px solid var(--border);
+  color:var(--text); padding:12px 18px 12px 44px; border-radius:14px;
+  font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:border 0.2s;
+}
+.search-input:focus { border-color:var(--accent); }
+.search-input::placeholder { color:var(--muted); }
+.search-icon { position:absolute; left:34px; top:50%; transform:translateY(-50%); color:var(--muted); }
+
+/* ===== PRODUCTS ===== */
+.products-wrap { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:0 20px 80px; }
+.section-label { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:24px; }
+.products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:16px; }
+.product-card { background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; transition:all 0.25s; }
+.product-card:hover { border-color:rgba(0,229,160,0.3); transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,0.4); }
+.product-thumb { height:120px; display:flex; align-items:center; justify-content:center; font-size:46px; background:linear-gradient(135deg,#0f1318,#141c24); position:relative; }
+.product-thumb::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,transparent 40%,var(--card)); }
+.product-body { padding:16px; }
+.product-cat { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.product-name { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:6px; line-height:1.3; }
+.product-desc { font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:14px; }
+.product-footer { display:flex; align-items:center; justify-content:space-between; }
+.product-price { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; }
+.add-btn { background:var(--accent); color:#000; border:none; padding:9px 16px; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.add-btn:hover { background:#00ffaa; transform:scale(1.04); }
+.add-btn.added { background:var(--green); color:#fff; }
+.no-results { text-align:center; color:var(--muted); padding:60px 20px; font-size:15px; }
+
+/* ===== OVERLAY ===== */
+.overlay { position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:200; opacity:0; pointer-events:none; transition:opacity 0.3s; }
+.overlay.open { opacity:1; pointer-events:all; }
+
+/* ===== CART DRAWER ===== */
+.cart-drawer {
+  position:fixed; top:0; right:0; bottom:0; width:min(420px,100vw);
+  background:var(--surface); border-left:1px solid var(--border); z-index:300;
+  transform:translateX(100%); transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  display:flex; flex-direction:column;
+}
+.cart-drawer.open { transform:translateX(0); }
+.drawer-header { padding:20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.drawer-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; }
+.close-btn { background:var(--card); border:1px solid var(--border); color:var(--text); width:34px; height:34px; border-radius:9px; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.close-btn:hover { border-color:var(--red); color:var(--red); }
+.cart-items { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.cart-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--muted); gap:10px; font-size:14px; }
+.cart-empty-icon { font-size:44px; opacity:0.3; }
+.cart-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; align-items:center; gap:10px; }
+.cart-item-icon { font-size:22px; }
+.cart-item-info { flex:1; }
+.cart-item-name { font-weight:600; font-size:13px; margin-bottom:2px; }
+.cart-item-price { color:var(--accent); font-size:12px; font-weight:600; }
+.cart-item-remove { background:none; border:none; color:var(--muted); cursor:pointer; font-size:16px; transition:color 0.2s; padding:4px; }
+.cart-item-remove:hover { color:var(--red); }
+.cart-footer { padding:16px; border-top:1px solid var(--border); }
+.cart-total { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.cart-total-label { color:var(--muted); font-size:13px; }
+.cart-total-amount { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; color:var(--accent); }
+.email-label { font-size:12px; color:var(--muted); margin-bottom:6px; display:block; }
+.email-input { width:100%; background:var(--card); border:1px solid var(--border); color:var(--text); padding:11px 14px; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:border 0.2s; margin-bottom:10px; }
+.email-input:focus { border-color:var(--accent); }
+.email-input::placeholder { color:var(--muted); }
+.checkout-btn { width:100%; background:#0070ba; color:white; border:none; padding:15px; border-radius:12px; font-family:'Syne',sans-serif; font-size:15px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.2s; }
+.checkout-btn:hover { background:#005ea6; transform:scale(1.02); }
+.checkout-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+.secure-note { text-align:center; font-size:11px; color:var(--muted); margin-top:8px; }
+
+/* ===== MODALS ===== */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:500; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.3s; padding:20px; overflow-y:auto; }
+.modal-overlay.open { opacity:1; pointer-events:all; }
+.modal { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:28px; max-width:400px; width:100%; }
+.modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+.modal-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; }
+.modal-close-x { background:var(--card); border:1px solid var(--border); color:var(--text); width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; }
+.modal-close-x:hover { border-color:var(--red); color:var(--red); }
+.pay-step { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; }
+.pay-step-title { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+.pay-field { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.pay-field:last-child { margin-bottom:0; }
+.pay-field-label { font-size:11px; color:var(--muted); margin-bottom:2px; }
+.pay-field-value { font-size:14px; font-weight:600; color:var(--text); }
+.copy-btn { background:rgba(0,229,160,0.1); border:1px solid rgba(0,229,160,0.2); color:var(--accent); padding:6px 12px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; transition:all 0.2s; white-space:nowrap; }
+.copy-btn:hover { background:rgba(0,229,160,0.2); }
+.warning-box { background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:12px; padding:14px; margin-bottom:12px; display:flex; gap:10px; align-items:flex-start; }
+.warning-box p { font-size:12px; color:#f59e0b; line-height:1.5; font-weight:500; }
+.steps-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.steps-list li { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--muted); line-height:1.4; }
+.step-num { background:rgba(0,229,160,0.1); border:1px solid rgba(0,229,160,0.2); color:var(--accent); width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; flex-shrink:0; margin-top:1px; }
+.confirm-btn { width:100%; background:var(--accent); color:#000; border:none; padding:14px; border-radius:12px; font-family:'Syne',sans-serif; font-size:15px; font-weight:800; cursor:pointer; transition:all 0.2s; margin-top:16px; }
+.confirm-btn:hover { background:#00ffaa; }
+
+.success-modal { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:30px; max-width:360px; width:100%; text-align:center; }
+.success-icon { font-size:52px; margin-bottom:16px; }
+.success-modal h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; margin-bottom:10px; }
+.success-modal p { color:var(--muted); font-size:14px; line-height:1.6; margin-bottom:20px; }
+.success-close { background:var(--accent); color:#000; border:none; padding:12px 28px; border-radius:10px; font-family:'Syne',sans-serif; font-size:14px; font-weight:700; cursor:pointer; }
+
+/* ===== ADMIN LOGIN ===== */
+.admin-login { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:32px; max-width:340px; width:100%; text-align:center; }
+.admin-login h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; margin-bottom:6px; }
+.admin-login p { color:var(--muted); font-size:13px; margin-bottom:24px; }
+.admin-pw-input { width:100%; background:var(--card); border:1px solid var(--border); color:var(--text); padding:12px 14px; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:15px; outline:none; text-align:center; letter-spacing:4px; margin-bottom:12px; transition:border 0.2s; }
+.admin-pw-input:focus { border-color:var(--purple); }
+.admin-login-btn { width:100%; background:var(--purple); color:white; border:none; padding:13px; border-radius:10px; font-family:'Syne',sans-serif; font-size:15px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.admin-login-btn:hover { background:#6d28d9; }
+.admin-error { color:var(--red); font-size:12px; margin-top:8px; display:none; }
+
+/* ===== ADMIN PANEL ===== */
+.admin-panel { display:none; position:fixed; inset:0; background:var(--bg); z-index:1000; overflow-y:auto; }
+.admin-panel.open { display:block; }
+.admin-topbar { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; }
+.admin-topbar-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; display:flex; align-items:center; gap:10px; }
+.admin-topbar-title span { color:var(--purple); }
+.admin-logout { background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:var(--red); padding:8px 16px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+.admin-logout:hover { background:rgba(239,68,68,0.2); }
+
+.admin-content { max-width:1000px; margin:0 auto; padding:28px 20px; }
+.admin-stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; margin-bottom:32px; }
+.admin-stat-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; text-align:center; }
+.admin-stat-num { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; margin-bottom:4px; }
+.admin-stat-label { font-size:12px; color:var(--muted); }
+.admin-stat-card.pending .admin-stat-num { color:var(--yellow); }
+.admin-stat-card.accepted .admin-stat-num { color:var(--green); }
+.admin-stat-card.total .admin-stat-num { color:var(--accent); }
+.admin-stat-card.revenue .admin-stat-num { color:var(--purple); }
+
+.admin-section-title { font-family:'Syne',sans-serif; font-size:15px; font-weight:800; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.badge { display:inline-flex; align-items:center; justify-content:center; padding:2px 8px; border-radius:100px; font-size:11px; font-weight:700; }
+.badge-yellow { background:rgba(245,158,11,0.15); color:var(--yellow); border:1px solid rgba(245,158,11,0.3); }
+.badge-green { background:rgba(16,185,129,0.15); color:var(--green); border:1px solid rgba(16,185,129,0.3); }
+
+.orders-list { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+.order-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; }
+.order-card.pending { border-left:3px solid var(--yellow); }
+.order-card.accepted { border-left:3px solid var(--green); }
+.order-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:12px; gap:10px; }
+.order-id { font-size:11px; color:var(--muted); font-weight:600; letter-spacing:1px; }
+.order-status { padding:4px 10px; border-radius:100px; font-size:11px; font-weight:700; }
+.status-pending { background:rgba(245,158,11,0.15); color:var(--yellow); }
+.status-accepted { background:rgba(16,185,129,0.15); color:var(--green); }
+.order-info { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.order-field { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+.order-field-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+.order-field-value { font-size:13px; font-weight:600; color:var(--text); word-break:break-all; }
+.order-products { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+.order-products-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+.order-product-tag { display:inline-block; background:rgba(0,229,160,0.08); border:1px solid rgba(0,229,160,0.15); color:var(--accent); padding:3px 8px; border-radius:6px; font-size:11px; margin:2px; }
+.order-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.btn-accept { background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:var(--green); padding:9px 18px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.btn-accept:hover { background:rgba(16,185,129,0.3); }
+.btn-reject { background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:var(--red); padding:9px 18px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; }
+.btn-reject:hover { background:rgba(239,68,68,0.2); }
+.btn-paypal { background:rgba(0,112,186,0.15); border:1px solid rgba(0,112,186,0.3); color:#60a5fa; padding:9px 18px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+.btn-paypal:hover { background:rgba(0,112,186,0.3); }
+.empty-orders { text-align:center; color:var(--muted); padding:40px; font-size:14px; }
+
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--accent); color:#000; padding:11px 22px; border-radius:100px; font-size:13px; font-weight:700; z-index:9999; transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1); white-space:nowrap; }
+.toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FNC<span>Shop</span></div>
+  <div class="header-right">
+    <a href="https://discord.gg/cJrRBKjTg" target="_blank" class="discord-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.001.022.012.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Discord
+    </a>
+    <button class="admin-link" onclick="openAdminLogin()">🔐 Admin</button>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Panier <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">⚡ Livraison instantanée</div>
+  <h1>Produits digitaux<br><em>premium</em></h1>
+  <p>Accès instantané aux meilleurs comptes et outils digitaux. Paiement sécurisé via PayPal.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">⚡</div><div class="stat-label">Instant</div></div>
+    <div class="stat"><div class="stat-num">🔒</div><div class="stat-label">Sécurisé</div></div>
+    <div class="stat"><div class="stat-num">💎</div><div class="stat-label">Premium</div></div>
+  </div>
+</div>
+
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input class="search-input" type="text" placeholder="Rechercher un produit..." oninput="filterProducts(this.value)">
+</div>
+
+<div class="products-wrap">
+  <div class="section-label">— Tous les produits</div>
+  <div class="products-grid" id="productsGrid"></div>
+  <div class="no-results" id="noResults" style="display:none">Aucun produit trouvé 😕</div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">🛒 Mon Panier</span>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><div class="cart-empty-icon">🛍️</div><span>Ton panier est vide</span></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cartTotal">0,00 €</span>
+    </div>
+    <label class="email-label">Ton adresse email (pour recevoir ta commande)</label>
+    <input class="email-input" type="email" id="buyerEmail" placeholder="exemple@gmail.com" oninput="checkEmail()">
+    <button class="checkout-btn" id="checkoutBtn" onclick="openPayment()" disabled>💳 Procéder au paiement</button>
+    <div class="secure-note">🔒 Paiement manuel sécurisé via PayPal</div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">💳 Instructions de paiement</span>
+      <button class="modal-close-x" onclick="closePayment()">✕</button>
+    </div>
+    <div class="warning-box">
+      <span style="font-size:18px;flex-shrink:0">⚠️</span>
+      <p>Envoie le montant exact en <strong>Amis & Famille</strong> avec la note indiquée. Sans note correcte, la commande ne sera pas traitée.</p>
+    </div>
+    <div class="pay-step">
+      <div class="pay-step-title">📋 Détails du paiement</div>
+      <div class="pay-field">
+        <div><div class="pay-field-label">Adresse PayPal</div><div class="pay-field-value">elie.vgd@gmail.com</div></div>
+        <button class="copy-btn" onclick="copyText('elie.vgd@gmail.com', this)">Copier</button>
+      </div>
+      <div class="pay-field">
+        <div><div class="pay-field-label">Montant exact</div><div class="pay-field-value" id="modalAmount">—</div></div>
+        <button class="copy-btn" id="copyAmountBtn" onclick="copyAmount()">Copier</button>
+      </div>
+      <div class="pay-field">
+        <div><div class="pay-field-label">Note PayPal (obligatoire)</div><div class="pay-field-value" id="modalNote">—</div></div>
+        <button class="copy-btn" id="copyNoteBtn" onclick="copyNote()">Copier</button>
+      </div>
+    </div>
+    <div class="pay-step">
+      <div class="pay-step-title">📖 Comment payer</div>
+      <ul class="steps-list">
+        <li><span class="step-num">1</span>Connecte-toi à ton compte PayPal</li>
+        <li><span class="step-num">2</span>Clique sur "Envoyer & Demander" puis "Envoyer"</li>
+        <li><span class="step-num">3</span>Entre l'adresse : <strong style="color:var(--text)">elie.vgd@gmail.com</strong></li>
+        <li><span class="step-num">4</span>Sélectionne <strong style="color:var(--text)">"Envoyer à un ami"</strong> (Amis & Famille)</li>
+        <li><span class="step-num">5</span>Entre le montant exact affiché ci-dessus</li>
+        <li><span class="step-num">6</span>Ajoute la note dans le champ "Objet"</li>
+        <li><span class="step-num">7</span>Valide le paiement</li>
+      </ul>
+    </div>
+    <button class="confirm-btn" onclick="confirmPayment()">✅ J'ai effectué le paiement</button>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="success-modal">
+    <div class="success-icon">✅</div>
+    <h3>Paiement confirmé !</h3>
+    <p>Merci ! Ta commande est en cours de vérification. Tu recevras tes produits sur <strong id="successEmail" style="color:var(--accent)"></strong> dès confirmation du paiement.</p>
+    <button class="success-close" onclick="closeSuccess()">Parfait, merci !</button>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="admin-login">
+    <div style="font-size:36px;margin-bottom:12px">🔐</div>
+    <h3>Panel Admin</h3>
+    <p>Entre le mot de passe pour accéder</p>
+    <input class="admin-pw-input" type="password" id="adminPwInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkAdminPw()">
+    <button class="admin-login-btn" onclick="checkAdminPw()">Accéder</button>
+    <div class="admin-error" id="adminError">❌ Mot de passe incorrect</div>
+    <div style="margin-top:12px"><button style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer" onclick="closeAdminLogin()">Annuler</button></div>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-topbar">
+    <div class="admin-topbar-title">🛠️ Panel <span>Admin</span></div>
+    <button class="admin-logout" onclick="logoutAdmin()">Déconnexion</button>
+  </div>
+  <div class="admin-content">
+    <div class="admin-stats" id="adminStats"></div>
+    <div class="admin-section-title">⏳ Commandes en attente <span class="badge badge-yellow" id="pendingBadge">0</span></div>
+    <div class="orders-list" id="pendingOrders"></div>
+    <div class="admin-section-title">✅ Commandes acceptées <span class="badge badge-green" id="acceptedBadge">0</span></div>
+    <div class="orders-list" id="acceptedOrders"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_PASSWORD = '1710elie';
+const PAYPAL_EMAIL = 'elie.vgd@gmail.com';
+const NOTES = ['Lunch','Wifi','Coffee','Dinner','Birthday','Trip','Groceries','Gas','Rent','Netflix','Pizza','Concert','Hotel','Taxi','Gift','Sports','Books','Music','Parking','Gym'];
+
+const PRODUCTS = [
+  { id:1,  name:"Combolist 100% Check + UHQ",                        cat:"Combolist", emoji:"📋", price:2.05, desc:"Combolist vérifiée 100%, qualité ultra haute." },
+  { id:2,  name:"Tech Nitro UHQ",                                    cat:"Discord",   emoji:"💎", price:7.00, desc:"Discord Nitro technique ultra haute qualité." },
+  { id:3,  name:"Checker Account + Combolist + Telegram Private",    cat:"Tools",     emoji:"🔧", price:7.00, desc:"Pack complet : checker, combolist et Telegram privé." },
+  { id:4,  name:"Logs Eldorado.gg 100% Check",                       cat:"Logs",      emoji:"🎮", price:2.05, desc:"Logs Eldorado.gg vérifiés à 100%." },
+  { id:5,  name:"FiveM Ready Full Fresh",                            cat:"Gaming",    emoji:"🏙️", price:2.15, desc:"Compte FiveM prêt à l'emploi, full fresh." },
+  { id:6,  name:"FA Steam Accounts Purchase",                        cat:"Steam",     emoji:"🎯", price:2.08, desc:"Comptes Steam Full Access avec historique d'achats." },
+  { id:7,  name:"Nord VPN Lifetime",                                 cat:"VPN",       emoji:"🛡️", price:2.45, desc:"NordVPN à vie. Protection maximale." },
+  { id:8,  name:"IP Vanish VPN 1 Year",                              cat:"VPN",       emoji:"🔒", price:2.15, desc:"IPVanish VPN 1 an. Navigation anonyme." },
+  { id:9,  name:"Crunchyroll",                                       cat:"Streaming", emoji:"🍊", price:2.15, desc:"Compte Crunchyroll Premium. Animes illimités." },
+  { id:10, name:"Spotify Lifetime Account",                          cat:"Streaming", emoji:"🎵", price:5.00, desc:"Compte Spotify Premium à vie. Sans pub." },
+  { id:11, name:"Discord Accounts – Full Access & Verified + Phone", cat:"Discord",   emoji:"📱", price:2.15, desc:"Comptes Discord vérifiés email + téléphone." },
+  { id:12, name:"Netflix Lifetime",                                  cat:"Streaming", emoji:"🎬", price:2.15, desc:"Compte Netflix Premium à vie." },
+  { id:13, name:"Bot Discord",                                       cat:"Discord",   emoji:"🤖", price:6.50, desc:"Bot Discord prêt à l'emploi pour votre serveur." },
+  { id:14, name:"Disney+ Lifetime NFA",                              cat:"Streaming", emoji:"✨", price:2.15, desc:"Compte Disney+ à vie. Tout le catalogue Disney." },
+];
+
+let cart = [];
+let currentNote = '';
+let currentTotal = 0;
+let currentOrderId = '';
+let orders = JSON.parse(localStorage.getItem('fnc_orders') || '[]');
+
+function saveOrders() { localStorage.setItem('fnc_orders', JSON.stringify(orders)); }
+function fmt(price) { return price.toFixed(2).replace('.', ',') + ' €'; }
+function genId() { return 'ORD-' + Date.now().toString(36).toUpperCase(); }
+
+// ===== PRODUCTS =====
+function renderProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  const noRes = document.getElementById('noResults');
+  if (!list.length) { grid.innerHTML = ''; noRes.style.display = 'block'; return; }
+  noRes.style.display = 'none';
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      <div class="product-thumb">${p.emoji}</div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">${fmt(p.price)}</div>
+          <button class="add-btn ${cart.find(c=>c.id===p.id)?'added':''}" id="btn-${p.id}" onclick="addToCart(${p.id})">
+            ${cart.find(c=>c.id===p.id)?'✓ Ajouté':'+ Ajouter'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(q) {
+  const query = q.toLowerCase().trim();
+  renderProducts(query ? PRODUCTS.filter(p => p.name.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query)) : PRODUCTS);
+}
+
+// ===== CART =====
+function addToCart(id) {
+  if (cart.find(p => p.id === id)) return;
+  const p = PRODUCTS.find(p => p.id === id);
+  cart.push(p);
+  updateCartUI();
+  const btn = document.getElementById('btn-' + id);
+  if (btn) { btn.textContent = '✓ Ajouté'; btn.classList.add('added'); }
+  showToast('✅ Ajouté au panier !');
+}
+function removeFromCart(id) {
+  cart = cart.filter(p => p.id !== id);
+  updateCartUI(); renderProducts(PRODUCTS);
+}
+function updateCartUI() {
+  document.getElementById('cartCount').textContent = cart.length;
+  const total = cart.reduce((s, p) => s + p.price, 0);
+  document.getElementById('cartTotal').textContent = fmt(total);
+  checkEmail();
+  const container = document.getElementById('cartItems');
+  if (!cart.length) { container.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛍️</div><span>Ton panier est vide</span></div>`; return; }
+  container.innerHTML = cart.map(p => `
+    <div class="cart-item">
+      <span class="cart-item-icon">${p.emoji}</span>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">${fmt(p.price)}</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${p.id})">🗑️</button>
+    </div>
+  `).join('');
+}
+function checkEmail() {
+  const email = document.getElementById('buyerEmail').value;
+  document.getElementById('checkoutBtn').disabled = !(cart.length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+}
+function openCart() { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
+function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+
+// ===== PAYMENT =====
+function openPayment() {
+  if (!cart.length) return;
+  currentTotal = cart.reduce((s, p) => s + p.price, 0);
+  currentNote = NOTES[Math.floor(Math.random() * NOTES.length)];
+  currentOrderId = genId();
+  document.getElementById('modalAmount').textContent = fmt(currentTotal);
+  document.getElementById('modalNote').textContent = currentNote;
+  closeCart();
+  setTimeout(() => document.getElementById('paymentModal').classList.add('open'), 300);
+}
+function closePayment() { document.getElementById('paymentModal').classList.remove('open'); }
+
+function confirmPayment() {
+  const email = document.getElementById('buyerEmail').value;
+  const order = {
+    id: currentOrderId,
+    date: new Date().toLocaleString('fr-FR'),
+    email: email,
+    products: cart.map(p => ({ name: p.name, emoji: p.emoji, price: p.price })),
+    total: currentTotal,
+    note: currentNote,
+    paypalEmail: PAYPAL_EMAIL,
+    status: 'pending'
+  };
+  orders.unshift(order);
+  saveOrders();
+  document.getElementById('successEmail').textContent = email;
+  closePayment();
+  setTimeout(() => document.getElementById('successModal').classList.add('open'), 300);
+}
+function closeSuccess() {
+  document.getElementById('successModal').classList.remove('open');
+  cart = []; updateCartUI(); renderProducts(PRODUCTS);
+  document.getElementById('buyerEmail').value = '';
+}
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => { const o = btn.textContent; btn.textContent = '✓ Copié !'; setTimeout(() => btn.textContent = o, 1500); });
+}
+function copyAmount() {
+  navigator.clipboard.writeText(currentTotal.toFixed(2)).then(() => { const b = document.getElementById('copyAmountBtn'); b.textContent = '✓ Copié !'; setTimeout(() => b.textContent = 'Copier', 1500); });
+}
+function copyNote() {
+  navigator.clipboard.writeText(currentNote).then(() => { const b = document.getElementById('copyNoteBtn'); b.textContent = '✓ Copié !'; setTimeout(() => b.textContent = 'Copier', 1500); });
+}
+
+// ===== ADMIN =====
+function openAdminLogin() { document.getElementById('adminLoginModal').classList.add('open'); document.getElementById('adminPwInput').focus(); }
+function closeAdminLogin() { document.getElementById('adminLoginModal').classList.remove('open'); document.getElementById('adminError').style.display = 'none'; document.getElementById('adminPwInput').value = ''; }
+function checkAdminPw() {
+  const pw = document.getElementById('adminPwInput').value;
+  if (pw === ADMIN_PASSWORD) { closeAdminLogin(); openAdminPanel(); }
+  else { document.getElementById('adminError').style.display = 'block'; document.getElementById('adminPwInput').value = ''; }
+}
+function openAdminPanel() {
+  document.getElementById('adminPanel').classList.add('open');
+  renderAdmin();
+}
+function logoutAdmin() { document.getElementById('adminPanel').classList.remove('open'); }
+
+function renderAdmin() {
+  orders = JSON.parse(localStorage.getItem('fnc_orders') || '[]');
+  const pending = orders.filter(o => o.status === 'pending');
+  const accepted = orders.filter(o => o.status === 'accepted');
+  const totalRevenue = accepted.reduce((s, o) => s + o.total, 0);
+
+  document.getElementById('pendingBadge').textContent = pending.length;
+  document.getElementById('acceptedBadge').textContent = accepted.length;
+
+  document.getElementById('adminStats').innerHTML = `
+    <div class="admin-stat-card pending"><div class="admin-stat-num">${pending.length}</div><div class="admin-stat-label">En attente</div></div>
+    <div class="admin-stat-card accepted"><div class="admin-stat-num">${accepted.length}</div><div class="admin-stat-label">Acceptées</div></div>
+    <div class="admin-stat-card total"><div class="admin-stat-num">${orders.length}</div><div class="admin-stat-label">Total commandes</div></div>
+    <div class="admin-stat-card revenue"><div class="admin-stat-num">${fmt(totalRevenue)}</div><div class="admin-stat-label">Revenus</div></div>
+  `;
+
+  document.getElementById('pendingOrders').innerHTML = pending.length
+    ? pending.map(o => renderOrderCard(o)).join('')
+    : '<div class="empty-orders">Aucune commande en attente 🎉</div>';
+
+  document.getElementById('acceptedOrders').innerHTML = accepted.length
+    ? accepted.map(o => renderOrderCard(o)).join('')
+    : '<div class="empty-orders">Aucune commande acceptée</div>';
+}
+
+function renderOrderCard(o) {
+  const isPending = o.status === 'pending';
+  return `
+    <div class="order-card ${o.status}" id="order-${o.id}">
+      <div class="order-top">
+        <div>
+          <div class="order-id">${o.id}</div>
+          <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-top:2px">${fmt(o.total)}</div>
+        </div>
+        <div class="order-status status-${o.status}">${isPending ? '⏳ En attente' : '✅ Acceptée'}</div>
+      </div>
+      <div class="order-info">
+        <div class="order-field"><div class="order-field-label">📧 Email client</div><div class="order-field-value">${o.email}</div></div>
+        <div class="order-field"><div class="order-field-label">📅 Date</div><div class="order-field-value">${o.date}</div></div>
+        <div class="order-field"><div class="order-field-label">💳 PayPal</div><div class="order-field-value">${o.paypalEmail}</div></div>
+        <div class="order-field"><div class="order-field-label">🏷️ Note PayPal</div><div class="order-field-value" style="color:var(--yellow)">${o.note}</div></div>
+      </div>
+      <div class="order-products">
+        <div class="order-products-label">🛒 Produits commandés</div>
+        ${o.products.map(p => `<span class="order-product-tag">${p.emoji} ${p.name} — ${fmt(p.price)}</span>`).join('')}
+      </div>
+      <div class="order-actions">
+        <a class="btn-paypal" href="https://www.paypal.com/activity" target="_blank">💳 Vérifier PayPal</a>
+        ${isPending ? `
+          <button class="btn-accept" onclick="acceptOrder('${o.id}')">✅ Accepter</button>
+          <button class="btn-reject" onclick="rejectOrder('${o.id}')">❌ Rejeter</button>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function acceptOrder(id) {
+  const idx = orders.findIndex(o => o.id === id);
+  if (idx !== -1) { orders[idx].status = 'accepted'; saveOrders(); renderAdmin(); showToast('✅ Commande acceptée !'); }
+}
+function rejectOrder(id) {
+  if (confirm('Supprimer cette commande ?')) {
+    orders = orders.filter(o => o.id !== id);
+    saveOrders(); renderAdmin(); showToast('🗑️ Commande supprimée');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+renderProducts(PRODUCTS);
+</script>
+</body>
+</html>
